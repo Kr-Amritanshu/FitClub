@@ -1,0 +1,343 @@
+/* Global Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    background-image: url("bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x:hidden;
+}
+
+/* Links */
+a{
+    text-decoration: none;
+    color: inherit;
+}
+a:hover{
+    color: #00ffe0;
+    transition: color 0.3s ease;
+}
+
+/* Navigation */
+nav{
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    position: relative;
+    z-index: 20;
+    background: rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+}
+.logo{
+    color: #00ffe0;
+    font-size: 45px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0,255,224,0.5);
+    transition: transform 0.3s ease;
+}
+.logo:hover{
+    transform: scale(1.05);
+}
+
+/* Select Box */
+.select-box{
+    width: 200px;
+    position: absolute;
+    right: 90px;
+    top: 0;
+   
+}
+.select-heading{
+    background-color: rgba(255,255,255,0.9);
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: background 0.3s ease;
+}
+.select-heading:hover{
+    background-color: #e0ffff;
+}
+.select-heading img{
+    transition: all 0.3s;
+}
+.options{
+    width: 100%;
+    flex-direction: column;
+    row-gap: 10px;
+    background-color: rgba(0,255,224,0.1);
+    margin-top: 15px;
+    text-align: center;
+    padding: 10px;
+    font-size: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    display: none;
+    transition: all 0.3s ease;
+}
+.active-options{
+    display: flex;
+}
+.option{
+    border-radius: 20px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.option:hover{
+    background-color: #00ffe0;
+    color: #000;
+    transform: scale(1.05);
+    letter-spacing: 1px;
+}
+
+/* Main Section */
+main{
+    width: 100%;
+    height: calc(100% - 80px);
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Chat Box */
+.chat-box{
+    position:absolute;
+    width: 30%;
+    height: 80%;
+    bottom: 10%;
+    right:5%;
+    background-color: rgba(0,255,224,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    transform: translateX(600px);
+    transition: transform 0.5s ease, box-shadow 0.3s ease;
+    z-index: 25;
+    box-shadow: 0 10px 30px rgba(0,255,224,0.3);
+}
+.active-chat-box{
+    transform: translateX(0);
+}
+.chat-container{
+    width: 100%;
+    height: 90%;
+    overflow: auto;
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+    font-size: 15px;
+    scrollbar-width: thin;
+}
+.chat-container::-webkit-scrollbar{
+    width: 6px;
+}
+.chat-container::-webkit-scrollbar-thumb{
+    background: #00ffe0;
+    border-radius: 10px;
+}
+
+/* Input Area */
+.input-area{
+    width: 100%;
+    height:20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:20px;
+    position: fixed;
+    bottom: 0;
+}
+.prompt{
+    width: 60%;
+    padding: 10px;
+    background: rgba(0,0,0,0.7);
+    color: #00ffe0;
+    font-size: 19px;
+    border-radius: 20px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+.prompt:focus{
+    box-shadow: 0 0 15px #00ffe0;
+}
+.input-area button{
+    padding: 10px 20px;
+    background: #00ffe0;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    color: black;
+    transition: all 0.3s ease;
+}
+.input-area button:hover{
+    transform: scale(1.1);
+    background: #00ccaa;
+}
+
+/* Chat Bubbles */
+.user-chat-box{
+    width:80%;
+    padding: 20px;
+    background-color: rgba(0,255,224,0.2);
+    border-radius: 50px 0px 50px 50px;
+    position: relative;
+    left:80px;
+    color: black;
+    animation: slideInRight 0.5s ease;
+}
+.ai-chat-box{
+    width:80%;
+    padding: 20px;
+    background-color: rgba(0,255,224,0.3);
+    border-radius: 0px 50px 50px 50px;
+    color: black;
+    animation: slideInLeft 0.5s ease;
+  
+}
+
+/* Animations for chat bubbles */
+@keyframes slideInRight{
+    from {opacity:0; transform: translateX(50px);}
+    to {opacity:1; transform: translateX(0);}
+}
+@keyframes slideInLeft{
+    from {opacity:0; transform: translateX(-50px);}
+    to {opacity:1; transform: translateX(0);}
+}
+
+/* Background Text */
+.bgtext{
+    font-size: 10vw;
+    text-align: center;
+    color: rgba(0,255,224,0.2);
+}
+
+/* SVG Scroll */
+.svgs{
+    width: 50%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    gap:15px;
+    overflow-y: hidden;
+    position: absolute;
+    right: 10%;
+    bottom: 20%;
+    border-radius: 24px;
+    background-color: rgba(0,255,224,0.2);
+    backdrop-filter: blur(7px);
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+.svgs img{
+    width: 200px;
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.svgs img:hover{
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0,255,224,0.5);
+}
+.svgs::-webkit-scrollbar{
+    width:0px;
+}
+
+/* Virtual Assistant */
+.virtual-assistant{
+    position: absolute;
+    bottom: 5%;
+    left:5%;
+    cursor: pointer;
+    filter: drop-shadow(2px 2px 10px #00ffe0);
+    transition: transform 0.3s ease;
+}
+.virtual-assistant:hover{
+    transform: scale(1.1);
+}
+
+/* Speak Page Overlay */
+.speak-page{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 30;
+    top: 0;
+    display: none;
+    flex-direction: column;
+    gap:20px;
+    align-items: center;
+    justify-content: center;
+}
+.speak-page h1{
+    color: #00ffe0;
+    text-shadow: 0 0 10px #00ffe0;
+}
+#voice{
+    margin-top: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#voice:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #00ffe0;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 -2px 10px rgba(0,255,224,0.2);
+}
+
+/* Colors for specific parts */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 -2px 10px rgba(0,255,224,0.2);
+}
+
+/* Colors for specific parts */
+footer .fitclub {
+    color: #00ffe0; /* Aqua */
+    font-weight: bold;
+}
+
+footer .created {
+    color: #cccccc; /* Light color */
+}
+
+footer .author {
+    color: purple;
+    font-weight: bold;
+}
